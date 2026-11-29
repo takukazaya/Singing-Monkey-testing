@@ -14,7 +14,6 @@ import {
 } from './musicEmbeds.js';
 import { refreshPlayerMessage } from './playerHandler.js';
 
-const YOUTUBE_URL_PATTERN = /(?:youtube\.com|youtu\.be)/i;
 const PLAYER_CONNECT_TIMEOUT_MS = 12_000;
 
 function getConnectedLavalinkNodes(client) {
@@ -196,12 +195,8 @@ export async function joinVoiceChannel(client, interaction) {
 }
 
 export async function playQuery(client, interaction, query) {
-    if (YOUTUBE_URL_PATTERN.test(query)) {
-        throw new TitanBotError(
-            'YouTube URL blocked',
-            ErrorTypes.USER_INPUT,
-            'YouTube links are not supported. Try a song name instead.',
-        );
+    if (!query?.trim()) {
+        throw new TitanBotError('Empty query', ErrorTypes.USER_INPUT, 'Provide a song name or a link.');
     }
 
     const { player, guildData } = await ensurePlayer(client, interaction);
@@ -278,7 +273,16 @@ export async function playQuery(client, interaction, query) {
         };
     }
 
-    throw new TitanBotError('No results', ErrorTypes.USER_INPUT, `No results found. (loadType: ${loadType})`);
+    if (loadType === 'error' || loadType === 'LOAD_FAILED') {
+        const message = result.exception?.message || result.exception?.cause || 'Lavalink could not load that source.';
+        throw new TitanBotError('Source failed', ErrorTypes.USER_INPUT, `Could not load that link: ${message}`);
+    }
+
+    throw new TitanBotError(
+        'No results',
+        ErrorTypes.USER_INPUT,
+        'No playable tracks found. Check that the link is public and points to a song or playlist.',
+    );
 }
 
 export async function skipTrack(client, interaction) {

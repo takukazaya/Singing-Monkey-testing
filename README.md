@@ -131,6 +131,8 @@ This starts the bot and PostgreSQL. The compose file sets `POSTGRES_SSL=false` a
 
 Music uses [Lavalink v4](https://github.com/lavalink-devs/Lavalink) via [Riffy](https://github.com/riffy-rb/riffy), similar to [Musicify](https://github.com/codebymitch/Musicify).
 
+Use `/play <name or link>` with a song name, a YouTube link (`youtube.com` / `youtu.be`), a Spotify track or playlist link, SoundCloud, or a direct audio URL. Playlist links add every track to the queue.
+
 1. By default, the bot loads multiple public v4 SSL nodes from [`lavalink/nodes.json`](lavalink/nodes.json) (sourced from [lavalink.darrennathanael.com](https://lavalink.darrennathanael.com/SSL/Lavalink-SSL/)). Edit that file to add or remove nodes.
 2. To self-host Lavalink instead, run `docker compose --profile local-lavalink up -d` and set single-node env vars in `.env`:
    ```env
