@@ -131,9 +131,9 @@ This starts the bot and PostgreSQL. The compose file sets `POSTGRES_SSL=false` a
 
 Music uses [Lavalink v4](https://github.com/lavalink-devs/Lavalink) via [Riffy](https://github.com/riffy-rb/riffy), similar to [Musicify](https://github.com/codebymitch/Musicify).
 
-Use `/play <name or link>` with a song name, a YouTube link (`youtube.com` / `youtu.be`), a Spotify track or playlist link, SoundCloud, or a direct audio URL. Playlist links add every track to the queue.
+Use `/mplay <name or link>` with a song name, a YouTube link (`youtube.com` / `youtu.be`), a Spotify track or playlist link, SoundCloud, or a direct audio URL. Playlist links add every track to the queue.
 
-You can also paste lyrics into `/play`. Long text is identified as a song via Genius (keyless), then searched by title and artist; the reply shows what it identified. If identification fails, the original text is searched as normal. Disable with `LYRICS_LOOKUP_ENABLED=false`.
+You can also paste lyrics into `/mplay`. Long text is identified as a song via Genius (keyless), then searched by title and artist; the reply shows what it identified. If identification fails, the original text is searched as normal. Disable with `LYRICS_LOOKUP_ENABLED=false`.
 
 Leveling/XP is disabled globally by default — no XP, levels, role rewards, or level-up messages. Set `LEVELING_ENABLED=true` in the environment to turn it back on.
 
@@ -147,7 +147,7 @@ Leveling/XP is disabled globally by default — no XP, levels, role rewards, or 
    ```
    Remove or rename `lavalink/nodes.json` so the bot falls back to those env vars.
 3. Override nodes inline with `LAVALINK_NODES` (JSON array) or point at another file with `LAVALINK_NODES_FILE`.
-4. Use `/play <song>` from a voice channel, or `/join` to connect without playing. Prefix shortcuts: `join`, `np`, `leave`, `pause`, `resume`, `skip`, `stop`, `volume <0-100>`, or `music <subcommand>`. Use `/nowplaying` and `/queue` for status; `/music` for loop, shuffle, seek, and other controls.
+4. Use `/mplay <song>` from a voice channel, or `/join` to connect without playing. Prefix shortcuts: `join`, `np`, `leave`, `pause`, `resume`, `skip`, `stop`, or `music <subcommand>`. Use `/nowplaying` and `/queue` for status; `/music` for loop, shuffle, seek, and other controls.
 
 ### Using GitHub Container Registry
 
