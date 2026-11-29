@@ -135,6 +135,8 @@ Use `/play <name or link>` with a song name, a YouTube link (`youtube.com` / `yo
 
 You can also paste lyrics into `/play`. Long text is identified as a song via Genius (keyless), then searched by title and artist; the reply shows what it identified. If identification fails, the original text is searched as normal. Disable with `LYRICS_LOOKUP_ENABLED=false`.
 
+Leveling/XP is disabled globally by default — no XP, levels, role rewards, or level-up messages. Set `LEVELING_ENABLED=true` in the environment to turn it back on.
+
 1. By default, the bot loads multiple public v4 SSL nodes from [`lavalink/nodes.json`](lavalink/nodes.json) (sourced from [lavalink.darrennathanael.com](https://lavalink.darrennathanael.com/SSL/Lavalink-SSL/)). Edit that file to add or remove nodes.
 2. To self-host Lavalink instead, run `docker compose --profile local-lavalink up -d` and set single-node env vars in `.env`:
    ```env

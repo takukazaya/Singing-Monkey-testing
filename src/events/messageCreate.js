@@ -12,6 +12,7 @@ import { getCommandPrefix, getBotMessage, isBotOwner, isCommandCategoryEnabled, 
 import { enforceAbuseProtection, formatCooldownDuration } from '../utils/abuseProtection.js';
 import { createEmbed } from '../utils/embeds.js';
 import { isCommandEnabled } from '../services/commandAccessService.js';
+import { isLevelingGloballyEnabled } from '../config/leveling.js';
 import {
   getCountingGameConfig,
   saveCountingGameConfig,
@@ -183,6 +184,10 @@ async function handleCountingGame(message, client) {
 }
 
 async function handleLeveling(message, client) {
+  if (!isLevelingGloballyEnabled()) {
+    return;
+  }
+
   try {
     const rateLimitKey = `xp-event:${message.guild.id}:${message.author.id}`;
     const canProcess = await checkRateLimit(rateLimitKey, MESSAGE_XP_RATE_LIMIT_ATTEMPTS, MESSAGE_XP_RATE_LIMIT_WINDOW_MS);
