@@ -6,7 +6,6 @@ import { getGuildConfig, setGuildConfig } from '../config/guildConfig.js';
 import { TitanBotError, ErrorTypes } from '../../utils/errorHandler.js';
 import { addXp } from './xpSystem.js';
 import { getUserLevelKey } from '../../utils/database/keys.js';
-import { isLevelingGloballyEnabled } from '../../config/leveling.js';
 
 const BASE_XP = 100;
 const XP_MULTIPLIER = 1.5;
@@ -149,10 +148,9 @@ export function createLeaderboardEmbed(leaderboard, guild) {
 }
 
 export async function getLevelingConfig(client, guildId) {
-  const disabledGlobally = !isLevelingGloballyEnabled();
   try {
     const guildConfig = await getGuildConfig(client, guildId);
-    const config = guildConfig.leveling || {
+    return guildConfig.leveling || {
       enabled: true,
       xpPerMessage: { min: 15, max: 25 },
       xpCooldown: 20,
@@ -165,11 +163,10 @@ export async function getLevelingConfig(client, guildId) {
       announceLevelUp: true,
       xpMultiplier: 1
     };
-    return disabledGlobally ? { ...config, enabled: false } : config;
   } catch (error) {
     logger.error(`Error getting leveling config for guild ${guildId}:`, error);
     return {
-      enabled: false,
+      enabled: true,
       xpPerMessage: { min: 15, max: 25 },
       xpCooldown: 20,
       levelUpMessage: '{user} has leveled up to level {level}!',
