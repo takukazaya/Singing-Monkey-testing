@@ -13,7 +13,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("mgreroll")
+        .setName("greroll")
         .setDescription("Rerolls the winner(s) for an ended giveaway.")
         .addStringOption((option) =>
             option

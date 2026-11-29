@@ -8,7 +8,7 @@ import { ErrorTypes, replyUserError } from '../../utils/errorHandler.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('mwelcome')
+        .setName('welcome')
         .setDescription('Configure the welcome system')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .addSubcommand(subcommand =>

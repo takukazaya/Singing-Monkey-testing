@@ -20,7 +20,7 @@ import { deferMusicCommand } from '../../services/music/prefixSupport.js';
 export default {
     category: 'Music',
     data: new SlashCommandBuilder()
-        .setName('mmusic')
+        .setName('music')
         .setDescription('Manage playback, queue, and voice session settings')
         .addSubcommand((sub) =>
             sub.setName('pause').setDescription('Pause playback'),

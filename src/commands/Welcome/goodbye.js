@@ -8,7 +8,7 @@ import { ErrorTypes, replyUserError } from '../../utils/errorHandler.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('mgoodbye')
+        .setName('goodbye')
         .setDescription('Configure the goodbye message system')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .addSubcommand(subcommand =>

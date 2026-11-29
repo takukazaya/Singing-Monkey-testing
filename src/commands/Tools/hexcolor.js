@@ -7,7 +7,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 import { replyUserError, ErrorTypes } from '../../utils/errorHandler.js';
 export default {
     data: new SlashCommandBuilder()
-        .setName('mhexcolor')
+        .setName('hexcolor')
         .setDescription('Generate a random hex color with preview')
         .addStringOption(option =>
             option.setName('color')

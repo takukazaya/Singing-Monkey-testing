@@ -8,7 +8,7 @@ const EMBED_DESCRIPTION_LIMIT = 4096;
 
 export default {
     data: new SlashCommandBuilder()
-    .setName("mfight")
+    .setName("fight")
     .setDescription("Starts a simulated 1v1 text-based battle.")
     .addUserOption((option) =>
       option

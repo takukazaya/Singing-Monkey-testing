@@ -6,7 +6,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 const SUPPORT_SERVER_URL = "https://discord.gg/QnWNz2dKCE";
 export default {
     data: new SlashCommandBuilder()
-    .setName("msupport")
+    .setName("support")
     .setDescription("Get link to the support server"),
 
   async execute(interaction) {

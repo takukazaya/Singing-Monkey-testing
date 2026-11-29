@@ -6,7 +6,7 @@ import { getUserLevelData, getLevelingConfig, getXpForLevel } from '../../servic
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
   data: new SlashCommandBuilder()
-    .setName('mrank')
+    .setName('rank')
     .setDescription("Check your or another user's rank and level")
     .addUserOption((option) =>
       option

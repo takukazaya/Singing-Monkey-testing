@@ -8,7 +8,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 import { replyUserError, ErrorTypes } from '../../utils/errorHandler.js';
 export default {
     data: new SlashCommandBuilder()
-        .setName("mdm")
+        .setName("dm")
         .setDescription("Send a direct message to a user (Staff only)")
         .addUserOption(option =>
             option

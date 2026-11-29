@@ -8,7 +8,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 import { replyUserError, ErrorTypes } from '../../utils/errorHandler.js';
 export default {
     data: new SlashCommandBuilder()
-        .setName("munlock")
+        .setName("unlock")
         .setDescription(
             "Unlocks the current channel (allows @everyone to send messages again).",
         )

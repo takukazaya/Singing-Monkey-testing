@@ -8,7 +8,7 @@ import channel from './modules/logging_channel.js';
 import { replyUserError, ErrorTypes } from '../../utils/errorHandler.js';
 export default {
     data: new SlashCommandBuilder()
-        .setName('mlogging')
+        .setName('logging')
         .setDescription('Manage server logging — channels, filters, and event categories.')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .setDMPermission(false)

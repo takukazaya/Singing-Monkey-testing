@@ -18,7 +18,7 @@ const CRIME_TYPES = [
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('mcrime')
+        .setName('crime')
         .setDescription('Commit a crime to earn money (risky)')
         .addStringOption(option =>
             option

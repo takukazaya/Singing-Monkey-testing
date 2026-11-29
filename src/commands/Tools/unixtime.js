@@ -5,7 +5,7 @@ import { getColor } from '../../config/bot.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
-        .setName('munixtime')
+        .setName('unixtime')
         .setDescription('Get the current Unix timestamp'),
 
     async execute(interaction) {

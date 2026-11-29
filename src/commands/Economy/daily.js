@@ -14,7 +14,7 @@ const PREMIUM_BONUS_PERCENTAGE = 0.1;
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('mdaily')
+        .setName('daily')
         .setDescription('Claim your daily cash reward'),
 
     execute: withErrorHandling(async (interaction, config, client) => {

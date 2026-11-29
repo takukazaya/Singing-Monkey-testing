@@ -5,7 +5,7 @@ import { logger } from '../../utils/logger.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
-    .setName("muptime")
+    .setName("uptime")
     .setDescription("Check how long the bot has been online"),
 
   async execute(interaction) {

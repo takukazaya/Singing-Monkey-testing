@@ -8,7 +8,7 @@ import { logEvent, EVENT_TYPES } from '../../services/loggingService.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
-        .setName("mgdelete")
+        .setName("gdelete")
         .setDescription(
             "Deletes a giveaway message and removes it from the database.",
         )

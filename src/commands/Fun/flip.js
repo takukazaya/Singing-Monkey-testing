@@ -6,7 +6,7 @@ import { TitanBotError, ErrorTypes } from '../../utils/errorHandler.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
-    .setName("mflip")
+    .setName("flip")
     .setDescription("Flips a coin (Heads or Tails)."),
   category: 'Fun',
 

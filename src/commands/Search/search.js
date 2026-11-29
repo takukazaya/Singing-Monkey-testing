@@ -7,7 +7,7 @@ import searchUrban from './modules/search_urban.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('msearch')
+        .setName('search')
         .setDescription('Search the web and dictionaries')
         .addSubcommand(subcommand =>
             subcommand

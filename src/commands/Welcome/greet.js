@@ -7,7 +7,7 @@ import greetDashboard from './modules/greet_dashboard.js';
 export default {
     slashOnly: true,
     data: new SlashCommandBuilder()
-        .setName('mgreet')
+        .setName('greet')
         .setDescription('Manage welcome & goodbye settings')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .addSubcommand(subcommand =>

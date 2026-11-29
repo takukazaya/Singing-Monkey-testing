@@ -5,7 +5,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("mping")
+        .setName("ping")
         .setDescription("Checks the bot's latency and API speed"),
 
     async prefixExecute(interaction) {

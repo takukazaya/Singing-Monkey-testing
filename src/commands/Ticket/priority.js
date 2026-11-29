@@ -9,7 +9,7 @@ import { updateTicketPriority } from '../../services/ticket.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("mpriority")
+        .setName("priority")
         .setDescription("Sets the priority level for the current support ticket.")
         .addStringOption((option) =>
             option

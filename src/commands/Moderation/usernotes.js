@@ -9,7 +9,7 @@ import { replyUserError, ErrorTypes } from '../../utils/errorHandler.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("musernotes")
+        .setName("usernotes")
         .setDescription("Manage user notes for moderation purposes")
         .addSubcommand(subcommand =>
             subcommand

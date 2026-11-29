@@ -7,7 +7,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('mbalance')
+        .setName('balance')
         .setDescription("Check your or someone else's balance")
         .addUserOption(option =>
             option

@@ -5,7 +5,7 @@ import { logger } from '../../utils/logger.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
-    .setName("mstats")
+    .setName("stats")
     .setDescription("View bot statistics"),
 
   async execute(interaction) {

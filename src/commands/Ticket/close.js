@@ -8,7 +8,7 @@ import { getTicketPermissionContext } from '../../utils/ticket/ticketPermissions
 import { closeTicket } from '../../services/ticket.js';
 export default {
     data: new SlashCommandBuilder()
-        .setName("mclose")
+        .setName("close")
         .setDescription("Closes the current ticket.")
         .setDMPermission(false)
         .addStringOption((option) =>

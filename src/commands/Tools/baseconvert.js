@@ -96,7 +96,7 @@ function formatBigIntToBase(value, baseKey) {
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('mbaseconvert')
+        .setName('baseconvert')
         .setDescription('Convert numbers between different bases')
         .addStringOption(option =>
             option.setName('number')

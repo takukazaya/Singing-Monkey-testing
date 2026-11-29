@@ -31,7 +31,7 @@ function resolveTargetChannel(interaction) {
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('msay')
+        .setName('say')
         .setDescription('Send a plain message as the bot')
         .addStringOption((option) =>
             option

@@ -5,7 +5,7 @@ import { logger } from '../../utils/logger.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
-    .setName("mavatar")
+    .setName("avatar")
     .setDescription("Display a user's avatar image")
     .addUserOption((option) =>
       option

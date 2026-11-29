@@ -6,7 +6,7 @@ import { TitanBotError, ErrorTypes } from '../../utils/errorHandler.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
-    .setName("mroll")
+    .setName("roll")
     .setDescription("Rolls dice using standard notation (e.g., 2d20, 1d6 + 5).")
     .addStringOption((option) =>
       option

@@ -8,7 +8,7 @@ import EconomyService from '../../services/economyService.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('mpay')
+        .setName('pay')
         .setDescription('Pay another user some of your cash')
         .addUserOption(option =>
             option

@@ -5,7 +5,7 @@ import { replyUserError, ErrorTypes } from '../../utils/errorHandler.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
-        .setName('mtime')
+        .setName('time')
         .setDescription('Get the current time in different timezones')
         .addStringOption(option =>
             option.setName('timezone')

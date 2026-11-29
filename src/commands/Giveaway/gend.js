@@ -13,7 +13,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("mgend")
+        .setName("gend")
         .setDescription(
             "Ends an active giveaway immediately and picks the winner(s).",
         )
