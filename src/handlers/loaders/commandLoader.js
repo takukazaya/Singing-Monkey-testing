@@ -277,6 +277,13 @@ async function registerGlobalCommands(client, clientId, commands, totalSubcomman
 }
 
 export async function registerCommands(client, options = {}) {
+    // Discord caps command creates per day. Re-registering on every restart
+    // burns that quota fast, so registration is opt-in via env var.
+    if (!['true', '1', 'yes'].includes(String(process.env.REGISTER_COMMANDS ?? 'false').trim().toLowerCase())) {
+        logger.info('Skipping slash command registration (set REGISTER_COMMANDS=true to register)');
+        return;
+    }
+
     const { clientId = null } = options;
 
     try {
