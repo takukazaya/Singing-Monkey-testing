@@ -7,6 +7,7 @@ import { TitanBotError, ErrorTypes, replyUserError } from '../../utils/errorHand
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 import { logger } from '../../utils/logger.js';
 import levelDashboard from './modules/level_dashboard.js';
+import { isLevelingGloballyEnabled } from '../../config/leveling.js';
 
 export default {
     data: new SlashCommandBuilder()
@@ -74,6 +75,13 @@ export default {
 
         if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)) {
             return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'You need the **Manage Server** permission to use this command.' });
+        }
+
+        if (!isLevelingGloballyEnabled()) {
+            return await replyUserError(interaction, {
+                type: ErrorTypes.CONFIGURATION,
+                message: 'The leveling system is disabled globally. Set `LEVELING_ENABLED=true` in the bot environment to turn it back on.',
+            });
         }
 
         const subcommand = interaction.options.getSubcommand();
