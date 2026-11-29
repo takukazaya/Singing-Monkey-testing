@@ -9,7 +9,7 @@ export default {
         .setName('play')
         .setDescription('Play a song or add it to the queue')
         .addStringOption((opt) =>
-            opt.setName('query').setDescription('Song name or URL (YouTube, Spotify, SoundCloud, playlist)').setRequired(true),
+            opt.setName('query').setDescription('Song name, URL, or pasted lyrics').setRequired(true),
         ),
 
     async execute(interaction, config, client) {
