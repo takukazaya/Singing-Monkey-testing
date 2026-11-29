@@ -201,7 +201,7 @@ export async function joinVoiceChannel(client, interaction) {
 
     return successEmbed(
         'Joined Voice Channel',
-        `Connected to **${channel.name}**. Use /play to start music, or /music for playback controls.`,
+        `Connected to **${channel.name}**. Use mplay to start music, or /music for playback controls.`,
     );
 }
 
