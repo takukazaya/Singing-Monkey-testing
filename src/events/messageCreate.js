@@ -48,19 +48,10 @@ async function handlePrefixCommand(message, client) {
   try {
     const guildConfig = await getGuildConfig(client, message.guild.id);
     const prefix = guildConfig?.prefix || getCommandPrefix();
-    let parsed = parsePrefixCommand(message.content, prefix);
-
+    const parsed = parsePrefixCommand(message.content, prefix);
+    
     if (!parsed) {
-      // Text-only music command: "mplay <song>" works without the bot prefix.
-      const bareMplay = message.content.trim().match(/^mplay(?:\s+([\s\S]*))?$/i);
-      if (bareMplay) {
-        parsed = {
-          commandName: 'mplay',
-          args: bareMplay[1] ? [bareMplay[1].trim()] : [],
-        };
-      } else {
-        return;
-      }
+      return; 
     }
 
     let { commandName, args } = parsed;

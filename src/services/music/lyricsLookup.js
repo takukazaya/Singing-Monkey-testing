@@ -52,7 +52,7 @@ function scoreCandidate(hit, order) {
 /**
  * Identify a song from pasted lyric text using Genius's public search endpoint.
  * Only hits that Genius matched on lyrics are considered. Returns null on any
- * failure so mplay can fall back to the original query.
+ * failure so /play can fall back to the original query.
  */
 export async function identifySongFromLyrics(query) {
   if (String(process.env.LYRICS_LOOKUP_ENABLED ?? 'true').toLowerCase() === 'false') {
