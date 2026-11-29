@@ -7,7 +7,6 @@ import {
     resumePlayback,
     shuffleQueue,
     setLoopMode,
-    setVolume,
     seekTrack,
     removeFromQueue,
     moveInQueue,
@@ -52,14 +51,6 @@ export default {
                             { name: 'Track', value: 'track' },
                             { name: 'Queue', value: 'queue' },
                         ),
-                ),
-        )
-        .addSubcommand((sub) =>
-            sub
-                .setName('volume')
-                .setDescription('Set playback volume')
-                .addIntegerOption((opt) =>
-                    opt.setName('level').setDescription('Volume (0-100)').setRequired(true).setMinValue(0).setMaxValue(100),
                 ),
         )
         .addSubcommand((sub) =>
@@ -136,11 +127,6 @@ export default {
             }
             case 'loop': {
                 const embed = await setLoopMode(client, interaction, interaction.options.getString('mode'));
-                await replyMusicSuccess(interaction, embed);
-                break;
-            }
-            case 'volume': {
-                const embed = await setVolume(client, interaction, interaction.options.getInteger('level'));
                 await replyMusicSuccess(interaction, embed);
                 break;
             }

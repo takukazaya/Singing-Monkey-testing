@@ -11,8 +11,6 @@ export const MUSIC_BUTTON_IDS = {
     STOP: 'music_stop',
     SHUFFLE: 'music_shuffle',
     LOOP: 'music_loop',
-    VOL_DOWN: 'music_vol_down',
-    VOL_UP: 'music_vol_up',
     QUEUE: 'music_queue',
     QUEUE_FIRST: 'music_queue_first',
     QUEUE_PREV: 'music_queue_prev',
@@ -144,16 +142,6 @@ export function buildPlayerButtonRows(player, guildData) {
             .setLabel('Loop')
             .setStyle(guildData?.loop !== 'none' ? ButtonStyle.Success : ButtonStyle.Secondary)
             .setEmoji('🔁'),
-        new ButtonBuilder()
-            .setCustomId(MUSIC_BUTTON_IDS.VOL_DOWN)
-            .setLabel('Vol -')
-            .setStyle(ButtonStyle.Secondary)
-            .setEmoji('🔉'),
-        new ButtonBuilder()
-            .setCustomId(MUSIC_BUTTON_IDS.VOL_UP)
-            .setLabel('Vol +')
-            .setStyle(ButtonStyle.Secondary)
-            .setEmoji('🔊'),
         new ButtonBuilder()
             .setCustomId(MUSIC_BUTTON_IDS.QUEUE)
             .setLabel('Queue')

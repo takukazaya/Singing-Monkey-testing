@@ -415,25 +415,6 @@ export async function toggleLoop(client, interaction) {
     return setLoopMode(client, interaction, next);
 }
 
-export async function setVolume(client, interaction, volume) {
-    const player = getPlayer(client, interaction.guild.id);
-    if (!player) {
-        throw new TitanBotError('No player', ErrorTypes.USER_INPUT, 'No active music player.');
-    }
-    assertCanControl(interaction.member, player);
-
-    const guildData = getGuildMusicData(interaction.guild.id);
-    guildData.volume = Math.max(0, Math.min(100, volume));
-    player.setVolume(guildData.volume);
-    await refreshPlayerMessage(client, interaction.guild.id);
-    return successEmbed('Volume Updated', `Volume set to **${guildData.volume}%**.`);
-}
-
-export async function adjustVolume(client, interaction, delta) {
-    const guildData = getGuildMusicData(interaction.guild.id);
-    return setVolume(client, interaction, guildData.volume + delta);
-}
-
 export async function seekTrack(client, interaction, seconds) {
     const player = getPlayer(client, interaction.guild.id);
     if (!player?.current) {

@@ -123,16 +123,6 @@ async function handleMusicButton(interaction, client) {
                 await setLoopMode(client, interaction, next);
                 break;
             }
-            case MUSIC_BUTTON_IDS.VOL_DOWN:
-                guildData.volume = Math.max(0, guildData.volume - 10);
-                player.setVolume(guildData.volume);
-                await refreshPlayerMessage(client, interaction.guild.id);
-                break;
-            case MUSIC_BUTTON_IDS.VOL_UP:
-                guildData.volume = Math.min(100, guildData.volume + 10);
-                player.setVolume(guildData.volume);
-                await refreshPlayerMessage(client, interaction.guild.id);
-                break;
             default:
                 break;
         }
