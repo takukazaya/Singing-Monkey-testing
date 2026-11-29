@@ -2,6 +2,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { Collection } from 'discord.js';
+import axios from 'axios';
 import { logger } from '../../utils/logger.js';
 import botConfig from '../../config/bot.js';
 
@@ -252,15 +253,27 @@ async function registerGlobalCommands(client, clientId, commands, totalSubcomman
 
     const commandsToRegister = prepareCommandsForRegistration(commands);
 
+    const token = process.env.DISCORD_TOKEN || process.env.TOKEN;
+    const url = `https://discord.com/api/v10/applications/${clientId}/commands`;
+    const requestConfig = {
+      headers: { Authorization: `Bot ${token}`, 'Content-Type': 'application/json' },
+      timeout: 30_000,
+    };
+
     if (botConfig.commands?.deleteCommands) {
         logger.info('Clearing existing global commands before registration...');
-        await client.rest.put(`/applications/${clientId}/commands`, { body: [] });
+        await axios.put(url, [], requestConfig);
     }
 
     logger.info(`Registering ${commandsToRegister.length} global commands...`);
-    await client.rest.put(`/applications/${clientId}/commands`, { body: commandsToRegister });
-    logger.info(`Successfully registered ${commandsToRegister.length} global commands`);
-    logger.info('Global commands may take up to an hour to appear in all servers on first deploy');
+    try {
+      await axios.put(url, commandsToRegister, requestConfig);
+      logger.info(`Successfully registered ${commandsToRegister.length} global commands`);
+      logger.info('Global commands may take up to an hour to appear in all servers on first deploy');
+    } catch (error) {
+      logger.error('Failed to register global commands:', error.response?.data || error.message);
+      throw error;
+    }
 }
 
 export async function registerCommands(client, options = {}) {
