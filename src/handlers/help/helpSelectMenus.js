@@ -68,7 +68,6 @@ function buildHelpEntries(command, category) {
                 displayName: `${baseName} ${option.name}`,
                 description: option.description || baseDescription,
                 category,
-                prefixOnly: command?.prefixOnly === true,
             });
             continue;
         }
@@ -83,7 +82,6 @@ function buildHelpEntries(command, category) {
                     displayName: `${baseName} ${option.name} ${nested.name}`,
                     description: nested.description || option.description || baseDescription,
                     category,
-                    prefixOnly: command?.prefixOnly === true,
                 });
             }
         }
@@ -95,7 +93,6 @@ function buildHelpEntries(command, category) {
             displayName: baseName,
             description: baseDescription,
             category,
-            prefixOnly: command?.prefixOnly === true,
         });
     }
 
@@ -182,9 +179,6 @@ async function createCategoryCommandsMenu(category, client) {
     if (categoryCommands.length > 0) {
         const commandMentions = categoryCommands
             .map((cmd) => {
-                if (cmd.prefixOnly) {
-                    return `\`${cmd.displayName}\` · ${cmd.description}`;
-                }
                 const registeredCmd = registeredCommands.get(cmd.baseName);
                 if (registeredCmd && registeredCmd.id) {
                     return `</${cmd.displayName}:${registeredCmd.id}> · ${cmd.description}`;
@@ -322,9 +316,6 @@ export async function createAllCommandsMenu(page = 1, client) {
 
     if (pageCommands.length > 0) {
         const commandMentions = pageCommands.map((cmd) => {
-            if (cmd.prefixOnly) {
-                return `\`${cmd.displayName}\` · ${cmd.category}`;
-            }
             const registeredCmd = registeredCommands.get(cmd.baseName);
             if (registeredCmd && registeredCmd.id) {
                 return `</${cmd.displayName}:${registeredCmd.id}> · ${cmd.category}`;
