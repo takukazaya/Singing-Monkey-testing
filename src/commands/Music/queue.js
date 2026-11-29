@@ -6,7 +6,7 @@ export default {
     slashOnly: true,
     category: 'Music',
     data: new SlashCommandBuilder()
-        .setName('queue')
+        .setName('mqueue')
         .setDescription('Show the current music queue')
         .addIntegerOption((opt) =>
             opt.setName('page').setDescription('Page number').setMinValue(1),

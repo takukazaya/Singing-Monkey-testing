@@ -6,7 +6,7 @@ import { withErrorHandling, createError, ErrorTypes } from '../../utils/errorHan
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
-        .setName('withdraw')
+        .setName('mwithdraw')
         .setDescription('Withdraw money from your bank to your wallet')
         .addIntegerOption(option =>
             option

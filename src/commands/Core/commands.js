@@ -47,7 +47,7 @@ async function ensureManageGuild(interaction) {
 
 export default {
   data: new SlashCommandBuilder()
-    .setName('commands')
+    .setName('mcommands')
     .setDescription('Enable or disable bot commands and categories for this server')
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
     .setDMPermission(false)

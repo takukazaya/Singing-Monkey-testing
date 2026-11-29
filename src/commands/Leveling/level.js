@@ -11,7 +11,7 @@ import { isLevelingGloballyEnabled } from '../../config/leveling.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('level')
+        .setName('mlevel')
         .setDescription('Manage the leveling system')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .setDMPermission(false)

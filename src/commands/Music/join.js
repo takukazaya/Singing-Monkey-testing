@@ -6,7 +6,7 @@ import { deferMusicCommand } from '../../services/music/prefixSupport.js';
 export default {
     category: 'Music',
     data: new SlashCommandBuilder()
-        .setName('join')
+        .setName('mjoin')
         .setDescription('Join your voice channel without starting playback'),
 
     async execute(interaction, config, client) {

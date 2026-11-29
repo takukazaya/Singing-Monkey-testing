@@ -4,7 +4,7 @@ import { logger } from '../../utils/logger.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
-    .setName("userinfo")
+    .setName("muserinfo")
     .setDescription("Get detailed information about a user")
     .addUserOption((option) =>
       option

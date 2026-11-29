@@ -6,7 +6,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('verify')
+        .setName('mverify')
         .setDescription('Verify yourself and gain access to the server'),
 
     async execute(interaction, config, client) {

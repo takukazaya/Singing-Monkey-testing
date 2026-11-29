@@ -9,6 +9,11 @@ export const SLASH_ONLY_COMMANDS = new Set([
   'embedbuilder',
   'wipedata',
   'apply',
+  'mconfigwizard',
+  'mhelp',
+  'membedbuilder',
+  'mwipedata',
+  'mapply',
 ]);
 
 /** Subcommands blocked for every command when invoked via prefix. */

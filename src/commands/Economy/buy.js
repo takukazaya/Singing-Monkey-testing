@@ -10,7 +10,7 @@ const SHOP_ITEMS = shopItems;
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('buy')
+        .setName('mbuy')
         .setDescription('Buy an item from the shop')
         .addStringOption(option =>
             option

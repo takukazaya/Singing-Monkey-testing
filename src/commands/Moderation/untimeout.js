@@ -7,7 +7,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("untimeout")
+        .setName("muntimeout")
         .setDescription("Remove timeout from a user")
         .addUserOption((option) =>
             option

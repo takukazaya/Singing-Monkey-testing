@@ -7,7 +7,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     slashOnly: true,
     data: new SlashCommandBuilder()
-        .setName('wipedata')
+        .setName('mwipedata')
         .setDescription('Delete all your personal data from the bot (irreversible)'),
 
     async execute(interaction, guildConfig, client) {

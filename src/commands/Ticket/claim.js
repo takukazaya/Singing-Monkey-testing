@@ -8,7 +8,7 @@ import { getTicketPermissionContext } from '../../utils/ticket/ticketPermissions
 import { claimTicket } from '../../services/ticket.js';
 export default {
     data: new SlashCommandBuilder()
-        .setName("claim")
+        .setName("mclaim")
         .setDescription("Claims an open ticket, assigning it to you.")
         .setDMPermission(false),
 

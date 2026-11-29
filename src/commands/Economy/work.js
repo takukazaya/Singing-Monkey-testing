@@ -25,7 +25,7 @@ const WORK_JOBS = [
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('work')
+        .setName('mwork')
         .setDescription('Work to earn some money'),
 
     execute: withErrorHandling(async (interaction, config, client) => {

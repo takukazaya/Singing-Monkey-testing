@@ -5,7 +5,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 
 export default {
     data: new SlashCommandBuilder()
-    .setName("serverinfo")
+    .setName("mserverinfo")
     .setDescription("Get detailed information about the server"),
 
   async execute(interaction) {

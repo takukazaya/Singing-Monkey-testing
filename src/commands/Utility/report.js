@@ -7,7 +7,7 @@ import reportSetchannel from './modules/report_setchannel.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('report')
+        .setName('mreport')
         .setDescription('Report a user to server staff, or configure where reports are sent.')
         .setDMPermission(false)
         .addSubcommand(subcommand =>

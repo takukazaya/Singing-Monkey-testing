@@ -31,7 +31,7 @@ const CATCH_MESSAGES = [
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('fish')
+        .setName('mfish')
         .setDescription('Go fishing to catch fish and earn money'),
 
     execute: withErrorHandling(async (interaction, config, client) => {

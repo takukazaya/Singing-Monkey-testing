@@ -6,7 +6,7 @@ import economyDashboard from './modules/economy_dashboard.js';
 export default {
     slashOnly: true,
     data: new SlashCommandBuilder()
-        .setName('economy')
+        .setName('meconomy')
         .setDescription('Economy management commands')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .setDMPermission(false)

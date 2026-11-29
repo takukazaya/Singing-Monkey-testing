@@ -103,7 +103,7 @@ function resolveOutcome(activity, wallet) {
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('slut')
+        .setName('mslut')
         .setDescription('Take a risky provocative job for random payout or loss'),
 
     execute: withErrorHandling(async (interaction, config, client) => {

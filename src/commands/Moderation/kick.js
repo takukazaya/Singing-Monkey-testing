@@ -6,7 +6,7 @@ import { TitanBotError, ErrorTypes } from '../../utils/errorHandler.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("kick")
+        .setName("mkick")
         .setDescription("Kick a user from the server")
         .addUserOption((option) =>
             option

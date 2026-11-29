@@ -12,7 +12,7 @@ function generateShareId() {
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("todo")
+        .setName("mtodo")
         .setDescription("Manage your personal to-do list")
         .addSubcommand(subcommand =>
             subcommand

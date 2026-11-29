@@ -7,7 +7,7 @@ const EMOJIS = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣'
 const MAX_OPTIONS = 10;
 export default {
     data: new SlashCommandBuilder()
-        .setName('poll')
+        .setName('mpoll')
         .setDescription('Create a simple poll with up to 10 options')
         .addStringOption(option =>
             option.setName('question')

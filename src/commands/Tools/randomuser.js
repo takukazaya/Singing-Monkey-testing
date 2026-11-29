@@ -7,7 +7,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('randomuser')
+        .setName('mrandomuser')
         .setDescription('Select a random user from the server')
         .addRoleOption(option =>
             option.setName('role')

@@ -605,7 +605,7 @@ async function handleSettingModalSubmit(selectInteraction, rootInteraction, sett
 export default {
     slashOnly: true,
     data: new SlashCommandBuilder()
-        .setName('configwizard')
+        .setName('mconfigwizard')
         .setDescription('Open the server configuration dashboard and setup wizard')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .setDMPermission(false),

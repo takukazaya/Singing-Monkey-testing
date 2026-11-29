@@ -53,6 +53,19 @@ async function getAllFiles(directory, fileList = []) {
 
 export async function loadCommands(client) {
     client.commands = new Collection();
+
+    // All slash commands are registered with an "m" prefix. Internal code,
+    // aliases and dashboards still use the legacy names, so make lookups
+    // fall back to the prefixed key without registering duplicate commands.
+    const originalGet = client.commands.get.bind(client.commands);
+    client.commands.get = (key) => {
+        const direct = originalGet(key);
+        if (direct || typeof key !== 'string') {
+            return direct;
+        }
+        return originalGet(`m${key}`);
+    };
+
     const commandsPath = path.join(__dirname, '../../commands');
     const commandFiles = await getAllFiles(commandsPath);
     

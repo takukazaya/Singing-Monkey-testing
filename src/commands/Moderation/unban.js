@@ -7,7 +7,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("unban")
+        .setName("munban")
         .setDescription("Unban a user from the server")
         .addStringOption(option =>
             option

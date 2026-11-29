@@ -36,6 +36,14 @@ const COMMAND_ERROR_SUBTYPES = {
   greroll: 'giveaway_failed',
 };
 
+// Slash commands are exposed with an "m" prefix; normalise names used for
+// internal comparisons back to their legacy form.
+function legacyCommandName(name) {
+  return typeof name === 'string' && name.startsWith('m') && name.length > 1
+    ? name.slice(1)
+    : name;
+}
+
 function withTraceContext(context = {}, traceContext = {}) {
   return {
     traceId: traceContext.traceId,
@@ -165,7 +173,7 @@ export default {
             await handleInteractionError(interaction, error, withTraceContext({
               type: 'command',
               commandName: interaction.commandName,
-              subtype: COMMAND_ERROR_SUBTYPES[interaction.commandName] || error?.context?.subtype,
+              subtype: COMMAND_ERROR_SUBTYPES[legacyCommandName(interaction.commandName)] || error?.context?.subtype,
             }, interactionTraceContext));
           }
         } else if (interaction.isAutocomplete()) {
@@ -186,7 +194,7 @@ export default {
 
           const focusedOption = interaction.options.getFocused(true);
           
-          if (interaction.commandName === 'apply' && focusedOption.name === 'application') {
+          if (legacyCommandName(interaction.commandName) === 'apply' && focusedOption.name === 'application') {
             try {
               const { getApplicationRoles } = await import('../utils/database.js');
               const roles = await getApplicationRoles(client, interaction.guildId);
@@ -211,7 +219,7 @@ export default {
               });
               await interaction.respond([]);
             }
-          } else if (interaction.commandName === 'app-admin' && focusedOption.name === 'application') {
+          } else if (legacyCommandName(interaction.commandName) === 'app-admin' && focusedOption.name === 'application') {
             try {
               const { getApplicationRoles } = await import('../utils/database.js');
               const roles = await getApplicationRoles(client, interaction.guildId);
@@ -235,7 +243,7 @@ export default {
               });
               await interaction.respond([]);
             }
-          } else if (interaction.commandName === 'reactroles' && focusedOption.name === 'panel') {
+          } else if (legacyCommandName(interaction.commandName) === 'reactroles' && focusedOption.name === 'panel') {
             try {
               const { getAllReactionRoleMessages, deleteReactionRoleMessage } = await import('../services/reactionRoleService.js');
               const guildId = interaction.guildId;

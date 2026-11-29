@@ -8,7 +8,7 @@ import { createEmbed } from '../../utils/embeds.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
   data: new SlashCommandBuilder()
-    .setName('levelset')
+    .setName('mlevelset')
     .setDescription("Set a user's level to a specific value")
     .addUserOption((option) =>
       option

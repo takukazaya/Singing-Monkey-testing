@@ -15,7 +15,7 @@ function createAutoroleInfoEmbed(description) {
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('autorole')
+        .setName('mautorole')
         .setDescription('Manage roles that are automatically assigned to new members')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .addSubcommand(subcommand =>

@@ -20,7 +20,7 @@ const GIVEAWAY_MAX_WINNERS = botConfig.giveaways?.maximumWinners ?? 10;
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("gcreate")
+        .setName("mgcreate")
         .setDescription("Starts a new giveaway in a specified channel.")
         .addStringOption((option) =>
             option

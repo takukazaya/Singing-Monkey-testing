@@ -8,7 +8,7 @@ import { TitanBotError, ErrorTypes } from '../../utils/errorHandler.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
-        .setName("warn")
+        .setName("mwarn")
         .setDescription("Warn a user")
         .addUserOption((o) =>
             o

@@ -24,7 +24,7 @@ function truncateText(value, maxLength) {
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('reactroles')
+        .setName('mreactroles')
         .setDescription('Manage reaction role assignments')
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addSubcommand(subcommand =>
@@ -98,7 +98,7 @@ export default {
     },
 
     async autocomplete(interaction) {
-        if (interaction.commandName !== 'reactroles') return;
+        if (interaction.commandName !== 'reactroles' && interaction.commandName !== 'mreactroles') return;
         if (interaction.options.getSubcommand() !== 'dashboard') return;
 
         // Autocomplete must respond within 3s. Build choices from stored panel data and

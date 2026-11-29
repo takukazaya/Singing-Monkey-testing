@@ -12,7 +12,7 @@ const SUCCESS_CHANCE = 0.7;
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('beg')
+        .setName('mbeg')
         .setDescription('Beg for a small amount of money'),
 
     execute: withErrorHandling(async (interaction, config, client) => {

@@ -20,7 +20,7 @@ const MINE_LOCATIONS = [
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('mine')
+        .setName('mmine')
         .setDescription('Go mining to earn money'),
 
     execute: withErrorHandling(async (interaction, config, client) => {

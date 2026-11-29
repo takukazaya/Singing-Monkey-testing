@@ -8,7 +8,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("warnings")
+        .setName("mwarnings")
         .setDescription("View all warnings for a user")
         .addUserOption((o) =>
             o

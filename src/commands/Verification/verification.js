@@ -11,7 +11,7 @@ import verificationDashboard from './modules/verification_dashboard.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("verification")
+        .setName("mverification")
         .setDescription("Manage the server verification system")
         .addSubcommand(subcommand =>
             subcommand

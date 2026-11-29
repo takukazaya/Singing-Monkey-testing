@@ -147,7 +147,7 @@ Leveling/XP is disabled globally by default — no XP, levels, role rewards, or 
    ```
    Remove or rename `lavalink/nodes.json` so the bot falls back to those env vars.
 3. Override nodes inline with `LAVALINK_NODES` (JSON array) or point at another file with `LAVALINK_NODES_FILE`.
-4. Use `/mplay <song>` from a voice channel, or `/join` to connect without playing. Prefix shortcuts: `join`, `np`, `leave`, `pause`, `resume`, `skip`, `stop`, or `music <subcommand>`. Use `/nowplaying` and `/queue` for status; `/music` for loop, shuffle, seek, and other controls.
+4. All slash commands use an `m` prefix — e.g. `/mplay <song>`, `/mjoin`, `/mnowplaying`, `/mqueue`, `/mbalance`, `/mlevel`. Use `/mplay <song>` from a voice channel, or `/mjoin` to connect without playing. Prefix shortcuts keep their existing names: `join`, `np`, `leave`, `pause`, `resume`, `skip`, `stop`, or `music <subcommand>`. Use `/mnowplaying` and `/mqueue` for status; `/mmusic` for loop, shuffle, seek, and other controls.
 
 ### Using GitHub Container Registry
 

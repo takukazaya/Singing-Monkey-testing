@@ -8,7 +8,7 @@ const WEATHER_URL = "https://api.open-meteo.com/v1/forecast";
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("weather")
+        .setName("mweather")
         .setDescription("Get real-time weather information for a location")
         .addStringOption((option) =>
             option

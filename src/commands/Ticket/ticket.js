@@ -10,7 +10,7 @@ import ticketConfig from './modules/ticket_dashboard.js';
 
 export default {
     data: new SlashCommandBuilder()
-        .setName("ticket")
+        .setName("mticket")
         .setDescription("Manages the server's ticket system.")
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels)
         .addSubcommand((subcommand) =>

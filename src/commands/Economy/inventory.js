@@ -10,7 +10,7 @@ const SHOP_ITEMS = shopItems;
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('inventory')
+        .setName('minventory')
         .setDescription('View your economy inventory'),
 
     execute: withErrorHandling(async (interaction, config, client) => {

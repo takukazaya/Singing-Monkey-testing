@@ -4,7 +4,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 import { logger } from '../../utils/logger.js';
 export default {
     data: new SlashCommandBuilder()
-        .setName("firstmsg")
+        .setName("mfirstmsg")
         .setDescription("Get a link to the first message in this channel")
         .setDMPermission(false)
         .setDefaultMemberPermissions(PermissionFlagsBits.SendMessages),
