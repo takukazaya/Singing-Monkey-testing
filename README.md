@@ -133,8 +133,6 @@ Music uses [Lavalink v4](https://github.com/lavalink-devs/Lavalink) via [Riffy](
 
 Use `/play <name or link>` with a song name, a YouTube link (`youtube.com` / `youtu.be`), a Spotify track or playlist link, SoundCloud, or a direct audio URL. Playlist links add every track to the queue.
 
-You can also paste lyrics into `/play`. Long text is identified as a song via Genius (keyless), then searched by title and artist; the reply shows what it identified. If identification fails, the original text is searched as normal. Disable with `LYRICS_LOOKUP_ENABLED=false`.
-
 1. By default, the bot loads multiple public v4 SSL nodes from [`lavalink/nodes.json`](lavalink/nodes.json) (sourced from [lavalink.darrennathanael.com](https://lavalink.darrennathanael.com/SSL/Lavalink-SSL/)). Edit that file to add or remove nodes.
 2. To self-host Lavalink instead, run `docker compose --profile local-lavalink up -d` and set single-node env vars in `.env`:
    ```env

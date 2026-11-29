@@ -13,19 +13,8 @@ import {
     getQueuePageSize,
 } from './musicEmbeds.js';
 import { refreshPlayerMessage } from './playerHandler.js';
-import { looksLikeLyrics, identifySongFromLyrics } from './lyricsLookup.js';
 
 const PLAYER_CONNECT_TIMEOUT_MS = 12_000;
-
-function annotateLyricsMatch(embed, identified) {
-    if (identified) {
-        embed.addFields({
-            name: 'Identified from lyrics',
-            value: `**${identified.title}** — ${identified.artist}`,
-        });
-    }
-    return embed;
-}
 
 function getConnectedLavalinkNodes(client) {
     if (!client.riffy?.nodeMap) {
@@ -210,19 +199,10 @@ export async function playQuery(client, interaction, query) {
         throw new TitanBotError('Empty query', ErrorTypes.USER_INPUT, 'Provide a song name or a link.');
     }
 
-    let searchQuery = query.trim();
-    let identified = null;
-    if (looksLikeLyrics(searchQuery)) {
-        identified = await identifySongFromLyrics(searchQuery);
-        if (identified) {
-            searchQuery = `${identified.title} ${identified.artist}`;
-        }
-    }
-
     const { player, guildData } = await ensurePlayer(client, interaction);
 
     const result = await client.riffy.resolve({
-        query: searchQuery,
+        query,
         requester: interaction.user,
     });
 
@@ -247,12 +227,9 @@ export async function playQuery(client, interaction, query) {
         }
 
         return {
-            embed: annotateLyricsMatch(
-                successEmbed(
-                    'Playlist Added',
-                    `**${playlistInfo?.name || 'Playlist'}**\nAdded ${added} of ${tracks.length} track(s).${skipped ? ` Skipped ${skipped} duplicate(s).` : ''}`,
-                ),
-                identified,
+            embed: successEmbed(
+                'Playlist Added',
+                `**${playlistInfo?.name || 'Playlist'}**\nAdded ${added} of ${tracks.length} track(s).${skipped ? ` Skipped ${skipped} duplicate(s).` : ''}`,
             ),
         };
     }
@@ -287,14 +264,11 @@ export async function playQuery(client, interaction, query) {
         }
 
         return {
-            embed: annotateLyricsMatch(
-                successEmbed(
-                    willPlayNow ? 'Now Playing' : 'Track Added',
-                    willPlayNow
-                        ? `**${track.info.title}**\n${track.info.author}`
-                        : `**${track.info.title}**\n${track.info.author}\nPosition: #${queuePosition} in queue`,
-                ),
-                identified,
+            embed: successEmbed(
+                willPlayNow ? 'Now Playing' : 'Track Added',
+                willPlayNow
+                    ? `**${track.info.title}**\n${track.info.author}`
+                    : `**${track.info.title}**\n${track.info.author}\nPosition: #${queuePosition} in queue`,
             ),
         };
     }
