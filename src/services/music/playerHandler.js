@@ -1,6 +1,6 @@
 // Player event handlers for Riffy. Adapted from Musicify playerHandler (Apache-2.0).
 
-import { logger } from '../../utils/logger.js';
+import { inspect } from 'node:util';
 import { getGuildMusicData, clearUpdateInterval } from './playerStore.js';
 import {
     buildNowPlayingEmbed,
@@ -224,7 +224,7 @@ export function setupPlayerHandler(client) {
     });
 
     client.riffy.on('trackError', async (player, track, payload) => {
-        logger.error(`Track error in ${player.guildId} for "${track?.info?.title}":`, payload?.error || payload);
+        logger.error(`Track error in ${player.guildId} for "${track?.info?.title}": ${inspect(payload)}`);
         const guildData = getGuildMusicData(player.guildId);
         if (guildData.playerChannelId) {
             const channel = client.channels.cache.get(guildData.playerChannelId);
