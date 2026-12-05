@@ -23,5 +23,7 @@ plugins:
     allowDirectPlaylistIds: true
     clients:
       - MUSIC
-      - ANDROID_TESTSUITE
+      - MWEB
+      - ANDROID_VR
+      - WEBEMBEDDED
       - WEB
