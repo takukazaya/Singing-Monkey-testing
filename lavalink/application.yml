@@ -22,8 +22,8 @@ plugins:
     allowDirectVideoIds: true
     allowDirectPlaylistIds: true
     clients:
-      - IOS
-      - ANDROID_MUSIC
-      - MWEB
       - WEB
-      - WEB_REMIX
+      - MWEB
+      - ANDROID_MUSIC
+      - ANDROID_VR
+      - IOS
