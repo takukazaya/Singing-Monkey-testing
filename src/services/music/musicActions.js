@@ -1,4 +1,5 @@
 import { once } from 'node:events';
+import { createRequire } from 'module';
 import { MessageFlags, PermissionFlagsBits } from 'discord.js';
 import { successEmbed } from '../../utils/embeds.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
@@ -6,6 +7,7 @@ import { botHasPermission } from '../../utils/permissionGuard.js';
 import { TitanBotError, ErrorTypes } from '../../utils/errorHandler.js';
 import { getGuildMusicData, clearUpdateInterval } from './playerStore.js';
 import { canControlMusic, requireVoiceChannel, VOICE_CHANNEL_DENIAL } from './permissions.js';
+import { logger } from '../../utils/logger.js';
 import {
     buildNowPlayingEmbed,
     buildQueueEmbed,
@@ -14,6 +16,9 @@ import {
 } from './musicEmbeds.js';
 import { refreshPlayerMessage } from './playerHandler.js';
 import { looksLikeLyrics, identifySongFromLyrics } from './lyricsLookup.js';
+
+const require = createRequire(import.meta.url);
+const { Track } = require('riffy');
 
 const PLAYER_CONNECT_TIMEOUT_MS = 12_000;
 
@@ -33,6 +38,103 @@ function getConnectedLavalinkNodes(client) {
     }
 
     return [...client.riffy.nodeMap.values()].filter((node) => node.connected);
+}
+
+function tracksFromResponse(response, requester, node) {
+    if (response.loadType === 'track') {
+        return [new Track(response.data, requester, node)];
+    }
+    if (response.loadType === 'playlist') {
+        return (response.data?.tracks || []).map((track) => new Track(track, requester, node));
+    }
+    if (response.loadType === 'search') {
+        return (response.data || []).map((track) => new Track(track, requester, node));
+    }
+    return [];
+}
+
+function playlistInfoFromResponse(response) {
+    return response.playlistInfo ?? response.data?.info ?? null;
+}
+
+/**
+ * Search for a plain-text query without Riffy's Spotify fallback.
+ *
+ * Riffy's fallback builds "https://open.spotify.com/track/<raw query>" without
+ * encoding the query and assumes a Spotify source. This node has no Spotify
+ * source, so a YouTube search that misses would fail with a malformed Spotify
+ * URL ("Illegal character in path"). Search YouTube (ytsearch, then YouTube
+ * Music) and return the same shape riffy.resolve returns.
+ */
+async function resolveSearch(client, query, requester) {
+    const node = getConnectedLavalinkNodes(client)[0];
+    if (!node) {
+        throw new TitanBotError(
+            'Lavalink unavailable',
+            ErrorTypes.CONFIGURATION,
+            'Music is temporarily unavailable — no Lavalink nodes are connected. Try again shortly or configure your own Lavalink server.',
+        );
+    }
+
+    const version = node.rest.version;
+    let lastResponse = null;
+    let lastError = null;
+
+    for (const source of ['ytsearch', 'ytmsearch']) {
+        const identifier = `${source}:${query}`;
+        let response;
+        try {
+            response = await node.rest.makeRequest(
+                'GET',
+                `/${version}/loadtracks?identifier=${encodeURIComponent(identifier)}`,
+            );
+        } catch (error) {
+            lastError = error;
+            logger.warn(`[music] search "${query}" via ${source} failed: ${error?.message || error}`);
+            continue;
+        }
+
+        lastResponse = response;
+
+        logger.info(
+            `[music] search "${query}" via ${source} -> ${response.loadType} ` +
+            `(${Array.isArray(response.data) ? response.data.length : 0} result(s))`,
+        );
+
+        if (['track', 'playlist', 'search'].includes(response.loadType)) {
+            return {
+                loadType: response.loadType,
+                tracks: tracksFromResponse(response, requester, node),
+                playlistInfo: playlistInfoFromResponse(response),
+                exception: null,
+            };
+        }
+
+        if (response.loadType === 'error' || response.loadType === 'LOAD_FAILED') {
+            return {
+                loadType: response.loadType,
+                tracks: [],
+                playlistInfo: null,
+                exception: response.exception ?? response.data ?? null,
+            };
+        }
+    }
+
+    if (lastError) {
+        return {
+            loadType: 'error',
+            tracks: [],
+            playlistInfo: null,
+            exception: lastError,
+        };
+    }
+
+    return {
+        loadType: 'empty',
+        tracks: [],
+        playlistInfo: null,
+        exception: lastResponse?.exception ?? null,
+    };
 }
 
 export function assertLavalinkNodeAvailable(client) {
@@ -221,10 +323,10 @@ export async function playQuery(client, interaction, query) {
 
     const { player, guildData } = await ensurePlayer(client, interaction);
 
-    const result = await client.riffy.resolve({
-        query: searchQuery,
-        requester: interaction.user,
-    });
+    const isDirectLink = /^https?:\/\//i.test(searchQuery);
+    const result = isDirectLink
+        ? await client.riffy.resolve({ query: searchQuery, requester: interaction.user })
+        : await resolveSearch(client, searchQuery, interaction.user);
 
     const { loadType, tracks, playlistInfo } = result;
 
